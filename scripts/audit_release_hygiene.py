@@ -19,7 +19,7 @@ FORBIDDEN = re.compile(
     r"|Nature_Upgrade_|\u6b63\u6e90|\u5468\u6587|\u9a6c\u62e5\u519b|\u738b\u6b23|\u5510\u7426"
     r"|\x79ang\x7aheng\x79uan", re.I)
 RESTRICTED = re.compile(r"\bCC[\s-]+BY-NC\b", re.I)
-MARKDOWN = {"SKILL.md", "README.md", "README.zh-CN.md", "ACKNOWLEDGMENTS.md"}
+MARKDOWN = {"SKILL.md", "README.md", "README.en.md", "ACKNOWLEDGMENTS.md"}
 TARGET = re.compile(LINK_TARGET)
 
 # 仅接受技能清单使用的顶层标量字段，复杂的 YAML 结构交由发布者核实。
