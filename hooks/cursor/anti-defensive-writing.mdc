@@ -1,0 +1,11 @@
+---
+description: Preserve evidence and voice when revising English or Chinese prose
+globs: "**/*.{md,mdx,txt}"
+alwaysApply: false
+---
+
+Read SKILL.md at the skill root and choose the matching genre guide.
+Preserve quotations, quantities and the strength of the evidence.
+Run python3 scripts/adw_lint.py draft.md --json with the edited document.
+When both versions are available, run python3 scripts/adw_lint.py --diff before.md after.md --json.
+Review each warning in context. Resolve Track A errors before delivery.

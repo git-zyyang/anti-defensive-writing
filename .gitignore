@@ -1,7 +1,8 @@
-.DS_Store
-Thumbs.db
 __pycache__/
-*.pyc
+*.py[cod]
+*.pyo
+.pytest_cache/
+.DS_Store
 .env
-.env.*
-*.log
+*.local.json
+.adw_cache/

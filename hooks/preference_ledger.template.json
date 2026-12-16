@@ -1,0 +1,27 @@
+{
+  "instructions": [
+    "Keep a private copy named preferences.local.json outside the shared repository.",
+    "Record confirmed choices in decisions. Use a short rationale and omit source drafts and prompts.",
+    "Translate each recurring choice into an active rule below. Pass the copy to --overlay or set ADW_OVERLAY."
+  ],
+  "decisions": [
+    {
+      "genre": "tech_lay",
+      "choice": "State when the meter starts counting.",
+      "reason": "The delay affects the reading.",
+      "rule": "B_METER_TIMING"
+    }
+  ],
+  "extra_track_b_rules": [
+    {
+      "id": "B_METER_TIMING",
+      "lang": "en",
+      "genres": ["tech_lay"],
+      "pattern": "\\bafter a while\\b",
+      "message": "Give the measured delay before the first reading."
+    }
+  ],
+  "promote_to_track_a": ["B_FALSE_ANTITHESIS"],
+  "suppress_track_b": [],
+  "protected_terms": ["sampling interval"]
+}

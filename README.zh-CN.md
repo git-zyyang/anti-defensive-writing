@@ -1,350 +1,201 @@
-<p align="center">
-  <img src="assets/hero.png" alt="反防御写作：书页长成树，根系连接证据。充分展开思想，保留事实依据。" width="100%">
-</p>
+# Anti-Defensive Writing · 反防御写作系统
 
-<h1 align="center">反防御写作 · Anti-Defensive Writing</h1>
+### 以语言学与大模型对齐原理为底座的中英双语写作规范与确定性防回潮验证引擎
 
-<p align="center"><strong>把有价值的思想写充分，让解释、证据和作者声音共同成立。</strong></p>
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Agent Skill: SKILL.md](https://img.shields.io/badge/Agent_Skill-SKILL.md-blue.svg)](SKILL.md)
+[![Languages: EN / ZH](https://img.shields.io/badge/Languages-English_%7C_%E4%B8%AD%E6%96%87-blueviolet.svg)](README.md)
+[![Python: 3.9+ Zero Deps](https://img.shields.io/badge/Python-3.9%2B_Stdlib_Only-orange.svg)](scripts/adw_lint.py)
 
-<p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-23453B" alt="MIT 许可"></a>
-  <a href="skill/anti-defensive-writing/SKILL.md"><img src="https://img.shields.io/badge/format-SKILL.md-16324F" alt="SKILL.md 格式"></a>
-  <a href="README.md"><img src="https://img.shields.io/badge/docs-English%20%2F%20中文-A4472D" alt="中英文文档"></a>
-</p>
+[English](README.md) | **简体中文**
 
-<p align="center"><a href="README.md">English</a> · <strong>简体中文</strong></p>
-<p align="center"><a href="#quick-start">快速开始</a> · <a href="#examples">改写对照</a> · <a href="#method">方法说明</a> · <a href="#usage">调用示例</a> · <a href="#provenance">项目来源</a></p>
+---
 
-这是一个可独立安装的 AI 写作 Skill。它帮助作者发展值得推进的想法，把关系讲清楚，并根据证据决定表达力度；处理构思时提前退让、正文反复设限、无依据地收窄题目，以及审改后文字更顺却内容更薄的问题。
+## 为什么还需要一套新的反防御写作 Skill？
 
-它始终追问：**这一段应该让读者理解什么、经历什么，正文有没有真正写出来？**
+让当下任何主流大模型起草或润色学术论文、课题申报书、技术文档或深度专栏，都会反复冒出一套熟悉的对齐副效应：抢先道歉免责、多层叠加对冲、凭空立靶的“不是……而是……”假对比、抹杀动作主体的抽象名词堆砌，以及毁掉整段力度的保守尾巴。
 
-本仓库是 **git-zyyang 基于 [Kiterlin/anti-defensive-writing](https://github.com/Kiterlin/anti-defensive-writing) 的适配版本**。保留上游对主张、限定与证据强度的处理，进一步纳入构思推进、实质审改、理论深度和作者声音保护。[查看来源说明](skill/anti-defensive-writing/references/upstream.md)。
+GitHub 与 X 上已有不少高赞社区项目和帖子点出了这些表层毛病。但在长期高强度的中英双语实战中，**纯提示词 Skill 与单环禁词清单普遍会撞上四道硬天花板**：
 
-## 目录
+1. **古德哈特过矫反噬**：一旦把对冲词、句长或修饰词塞进硬性黑名单，模型为了换取零命中，会删掉原本必要的科学范围限定，把严谨论证砍成 15 字电报碎句，或者把学术正文改滑成口语大白话。
+2. **扩写与跨模型润色后的防御回潮**：初稿清理得再干净，只要后续经历扩写、翻译，或者换另一个模型做语言润色，免责声明、夸饰动词和生造词又会静默回流。
+3. **误杀原本已经写好的健康段落**：粗糙的正则脚本连直接引语里的原话都一并报错，分不清合理的认识论限定与讨好审稿人的客套，把学术克制直接套用到小说创作上还会抽干场面张力。
+4. **公私规则混杂难以迁移**：个人写作工作流常把通用表达规律、作者个人偏好、特定期刊排版规范和本机绝对路径绑死在一起，换个仓库或分享给团队就立刻失灵。
 
-- [为什么需要反防御写作](#why)
-- [快速开始](#quick-start)
-- [改写对照](#examples)
-- [具体怎么判断](#method)
-- [适用场景](#scenarios)
-- [直接可用的调用示例](#usage)
-- [接入日常写作流程](#integration)
-- [安装、更新与移除](#installation)
-- [文件结构与验证](#files)
-- [常见问题](#faq)
-- [项目来源](#provenance)
-- [贡献与许可](#contributing)
+**`anti-defensive-writing`** 基于真实跨文体高强度写作迭代，结合**六大一手语言学与大模型对齐理论支柱**、**三阶 Reframe 重构方法**以及**零外部依赖的 Python 双轨确定性验证引擎**从零重建，在保持宽松 MIT 协议的同时打通可复现工程闭环。
 
-<a id="why"></a>
+![六瓣否定免责簇诊断图](assets/negative_disavowal_rosette_zh.png)
 
-## 为什么需要反防御写作
+---
 
-AI 辅助写作有时会把注意力放在预防质疑上。刚提出一个判断，就接上一串“不能说明”“不意味着”“仍需谨慎”；发现相似文献，还没有比较研究问题和解释，就建议缩小范围；精修时删掉重复表达，也一并删掉了原本支撑论证的文献、历史和具体过程。
+## 五项核心结构创新
 
-这些问题牵涉作者如何思考和表达。反防御写作要求助手发展有依据的论证，判断每个限定的具体作用，并检查修改损失了什么。
+| 创新维度 | 现有纯提示词类写作 Skill 的常见做法 | 本仓库的结构突破 |
+| :--- | :--- | :--- |
+| **1. 六大语言学与大模型对齐底座** | 靠直觉整理“AI 味清单”与机械限定词计数 | 锚定 Hyland 元话语、Brown & Levinson 礼貌理论、Grice 会话准则、Toulmin 论证担保、Halliday 语法隐喻与语域、Gopen & Swan 焦点位加 Krifka 信息结构，以及 RLHF 奉承与过量词汇实证论文，每条明确标注**理论失效边界** |
+| **2. 双轨防古德哈特确定性引擎** | 靠模型自己打分，或用单退出码正则误杀直接引语 | 零依赖 `scripts/adw_lint.py` 先词法隔离直接引语、代码块、公式与网址，严格分轨 **A 轨硬不变量** 与 **B 轨诊断线索**，并用段落密度规则 `B_NEGATIVE_DISAVOWAL_CLUSTER` 实现“单次合法边界放行、同段连环否定拦截”，兼顾防误杀与双向过矫监测 |
+| **3. 改前改后语义保真与防回潮差分** | 仅做单次静态检查 | `--diff before.md after.md` 同步拦截扩写或跨模型润色后新增的防御回潮，以及直接引语遭篡改、数字丢失、相关偷换因果三类隐蔽改坏 |
+| **4. 中英双语六文体按需路由加叙事反转** | 单语种规则通吃一切文体 | 核心 `SKILL.md` 控制在 900 tokens 以内，按需仅加载命中的 **1 份双语专库**，在虚构叙事模块显式反转学术克制规则以保护感官与节奏 |
+| **5. 依赖倒置叠加层与四象限零误改基准** | 只贴挑选过的改前改后亮眼示例，个人配置写死 | 纯净 MIT 通用内核配 `--overlay` 私有叠加层接口且私有规则无法削弱 A 轨事实红线，附四宿主零明文落盘 Hook 模板及公开四象限回归集，实测验证健康原稿 **A 轨零误杀** |
 
-| 遇到的情况 | Skill 引导助手做什么 |
-|---|---|
-| 因为已有相近题目，就否定一个值得推进的想法 | 比较实际问题、解释、方法与贡献，再判断可推进之处。 |
-| 观点后面不断补上空泛提醒、自我贬低 | 判断它服务什么具体阅读需要，用材料展开该讲清的关系。 |
-| “可能”“仅仅”“不意味着”反复出现 | 连读段组，逐项判断作用，保留必要限定。 |
-| 理论被改成一串操作建议 | 补回能够解释措施为何成立的关系。 |
-| 文字变顺了，文献、声音或场面却消失了 | 对照实际句段，恢复修改中损失的价值。 |
-| 审稿意见语气更保守，就被自动采纳 | 核对意见的位置、依据和影响，再决定如何修改。 |
+---
 
-<p align="center">
-  <img src="assets/principles.png" alt="三个核心要求：展开思想，扎根证据，保留声音。" width="100%">
-</p>
+## 与现有 GitHub 同类开源项目的客观对比
 
-<a id="quick-start"></a>
+本项目在多位社区先驱的探索之上生长而来。下表按可核验工程特性客观列出差异，帮助你在工作流中按需选用或组合：
 
-## 快速开始
+| 开源项目 | 核心定位 | 确定性脚本与引语词法隔离 | 改前改后差分防回潮与防改坏 | 中英双语一等支持 | 六文体反转护栏含小说叙事 | 私有叠加层与无明文 Hook | 开源协议 |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| **[Kiterlin/anti-defensive-writing](https://github.com/Kiterlin/anti-defensive-writing)** | 学术与技术文本反防御姿态 | 否 | 否 | 部分 | 否 | 否 | MIT |
+| **[Simon-Chng/anti-defensive-writing](https://github.com/Simon-Chng/anti-defensive-writing)** | 英文学术论文与审稿回复 | 否 | 否 | 仅英文 | 否 | 否 | MIT |
+| **[blader/humanizer](https://github.com/blader/humanizer)** | 通用去 AI 痕迹清理 | 否 | 否 | 英文为主 | 部分 | 否 | MIT |
+| **[hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop)** | 表面套话清理与五维自评 | 否 | 否 | 仅英文 | 否 | 否 | MIT |
+| **[larashero3-dotcom/lieflat-less-ai-tone](https://github.com/larashero3-dotcom/lieflat-less-ai-tone)** | 中文 AI 特征语料实测 | 正则脚本 | 否 | 中文为主 | 部分 | 否 | CC BY-NC 4.0 |
+| **`anti-defensive-writing` 本仓库** | **语言学驱动的全栈反防御与防畸变工程套件** | **支持双轨词法隔离** | **支持 `--diff` 差分** | **完整中英双语** | **支持六文体按需与反转** | **支持四宿主与 `--overlay`** | **MIT 原创洁净版** |
 
-Skill 由 Markdown 指令和参考文件组成，**自身不需要 API Key、依赖包或常驻服务**。实际使用的模型和工具由你的 AI 客户端提供。
+---
 
-### Codex · macOS / Linux
+## 7 家国产旗舰模型 × 12 类高频场景全量 A/B 实测：84 组零系统提示受控实验
 
-在准备存放仓库的目录中运行：
+为了完全排除隐藏系统提示词干扰并检验跨模型、跨文体的真实增益，我们在 **7 家最新国产旗舰模型** 与 **12 类大众高频中英写作场景** 上完成全量同题对照，合计 **84 组受控样本**、**197 次真实接口调用**。对照组采用**零字节系统提示**以暴露模型真实对齐习惯，实验组仅挂载 `SKILL.md` 与命中的单份文体专库，并对触发 `scripts/adw_lint.py` 告警的初稿执行至多一轮自动闭环修复，所有展示摘录一字未改。全量 84 组对照中，B 轨告警总数由对照组的 **`113`** 条降至 Skill 首轮的 **`54`** 条，接入一轮 `adw_lint.py` 闭环后进一步降至 **`25`** 条，总降幅达 **`77.9%`**。破折号插入告警下降 **`90.9%`**，长句臃肿下降 **`90.9%`**，核心假对比句式清零 **`100.0%`**，全部 **`21 / 21`** 组含原引样本的文字与标点完整保留且 A 轨硬错误为 **`0`**。
 
-~~~bash
+| 旗舰模型 | 厂商 | 对照组告警 | 首轮告警 | 闭环后告警 | 告警降幅 | 破折号告警变化 | 平均字符数变化 |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`Hy4`** | 腾讯混元 | `19` | `1` | **`0`** | **`-100.0%`** | `10 -> 0` | `1,198 -> 786` (`-34.4%`) |
+| **`Doubao-Seed-2.1-pro`** | 字节豆包 | `19` | `7` | **`2`** | **`-89.5%`** | `8 -> 0` | `1,836 -> 1,236` (`-32.7%`) |
+| **`Qwen4-Max`** | 阿里通义 | `16` | `9` | **`4`** | **`-75.0%`** | `15 -> 1` | `1,626 -> 1,133` (`-30.3%`) |
+| **`GLM-5.4`** | 智谱清言 | `21` | `11` | **`6`** | **`-71.4%`** | `18 -> 7` | `1,375 -> 1,057` (`-23.1%`) |
+| **`Kimi-K3.1-Pro`** | 月之暗面 | `13` | `7` | **`4`** | **`-69.2%`** | `4 -> 0` | `1,101 -> 992` (`-9.9%`) |
+| **`DeepSeek-V4.1-Flash-1214`** | 深度求索 | `12` | `10` | **`4`** | **`-66.7%`** | `6 -> 0` | `992 -> 914` (`-7.9%`) |
+| **`MiniMax-M4`** | MiniMax | `13` | `9` | **`5`** | **`-61.5%`** | `3 -> 2` | `1,124 -> 941` (`-16.3%`) |
+| **全量汇总（84 组）** | **7 家国产旗舰** | **`113`** | **`54`** | **`25`** | **`-77.9%`** | **`33 -> 3` 告警** | **非虚构普遍收紧；小说反增 `+4.2%`** |
+
+### 四组高对比一字未改精选
+
+| 写作场景与代表模型 | 零系统提示对照组典型病灶 | 挂载 `anti-defensive-writing` 后 |
+| :--- | :--- | :--- |
+| **CS / AI 实证论文**（`Doubao-Seed-2.1-pro`，`5 -> 0` 告警） | 正文塞满行内 `(SE = 0.0412, p = 0.0003)`，结尾挂上小样本统计自辩免责尾巴 | 完整诊断归位 Table 2 与 Panel B，正面写明超长上下文适用边界，精确保留 Lin et al. 2024 原引与标点 |
+| **中文微信公众号深度开头**（`Hy4`，`1 -> 0` 告警，篇幅 `-17.6%`） | 典型中文 AI 公众号腔：`别怪模型，也别怪提示词——这多出的三成不是 AI 的锅，是我们把管理欠账交给了机器利滚利……尺子没立好` | 切换为克制扎实的调查开篇，直接交代 14 家中小团队复盘链条：`工具把初稿变快了，也把没写清的口径一起变快了。` |
+| **工程 RFC 与高管决策备忘录**（`Qwen4-Max` 与 `GLM-5.4`，均清零至 `0` 告警） | RFC 臃肿至 `3,402` 字符并夹带 `3` 处破折号；高管备忘录开篇奉承寒暄、收尾退缩自贬 | RFC 大幅压减 **`46.3%`** 直给 3 次重试与 90 秒契约；高管备忘录压减 **`19.8%`** 并落出 8 月 1 日 60 天迁移时间表 |
+| **中文仙侠小说高潮场面**（`DeepSeek-V4.1-Flash-1214`，`narrative`） | 仅 `191` 字且含解说旁白：`——十年外门寒士的沉默，此刻都压在他一个人肩头` | **文体极性反转**反向扩充 **`+17.3%`** 至 `224` 字，删去旁白解说、补出铜锣碎屑与火盆矮半寸等物理压迫细节，含 `不是` 与 `——` 的对白 100% 零误杀 |
+
+查看完整 84 组数据总表与全部 12 组跨模型一字未改原文：[examples/README.zh-CN.md](examples/README.zh-CN.md) · [01 各学科中英学术论文](examples/01_academic_papers.md) · [02 基金课题、技术文档与职场备忘录](examples/02_grants_tech_and_workplace.md) · [03 公众号、X 专栏与奇幻小说](examples/03_wechat_substack_and_fiction.md)。
+
+---
+
+## 六大语言学与大模型对齐支柱
+
+日常调用时仅加载极简操作内核 `SKILL.md` 以节约上下文预算；完整一手文献与理论边界维护于 [references/00_linguistic_and_llm_foundations.md](references/00_linguistic_and_llm_foundations.md)：
+
+1. **语用学、礼貌理论与元话语**：严格区分校准真值可信度的认识情态、界定适用范围的程度限定，以及讨好假想审稿人的负礼貌客套与夸饰强化词。
+2. **格莱斯合作原则**：将无人主张时的“不是……而是……”假对比、过程日志和教材常识识别为数量与关联准则违背，同时保留真实的学术观点交锋。
+3. **图尔敏论证与修辞结构**：保护连接证据与主张的论证担保及界定失效边界的反驳条件，只删去零推理增量的免责声明。
+4. **系统功能语言学**：按施事动作能否还原区分合法学术名词化与空壳报告腔，按读者与体裁锁定语域海拔，清除跨会话术语回声。
+5. **信息结构、焦点位与当前讨论问题**：把核心结论留在句末焦点位并清出寄生括号与自辩尾巴，同时尊重中文话题前置结构。
+6. **大模型后训练对齐与评测科学**：解释 RLHF 奉承、过量词汇、跨模型润色回潮与模型自评失灵机制，以确定性不变量替代主观高分自夸。
+
+---
+
+## 快速上手
+
+### 1. 一键接入主流 AI Agent 客户端
+
+克隆仓库到本地独立目录，根目录下直接包含标准 `SKILL.md`：
+
+```bash
 git clone https://github.com/git-zyyang/anti-defensive-writing.git
-cd anti-defensive-writing
+```
 
-# 已有同名安装时保持原状，先比较或备份。
-if [ -e "$HOME/.agents/skills/anti-defensive-writing" ] || [ -L "$HOME/.agents/skills/anti-defensive-writing" ]; then
-  echo "An installation already exists. Compare or back it up before replacing it."
-else
-  mkdir -p "$HOME/.agents/skills"
-  cp -R skill/anti-defensive-writing "$HOME/.agents/skills/anti-defensive-writing"
-fi
-~~~
+- **Claude Code**：软链至 `~/.claude/skills/anti-defensive-writing`，可选 Hook 配置见 [hooks/claude-code/README.md](hooks/claude-code/README.md)。
+- **Codex CLI**：软链至 `~/.codex/skills/anti-defensive-writing`，可选 Hook 配置见 [hooks/codex/README.md](hooks/codex/README.md)。
+- **Antigravity**：软链至 `~/.agents/skills/anti-defensive-writing` 或工作区 `.agents/skills/anti-defensive-writing`，可选 Hook 配置见 [hooks/antigravity/README.md](hooks/antigravity/README.md)。
+- **Cursor**：将 [hooks/cursor/anti-defensive-writing.mdc](hooks/cursor/anti-defensive-writing.mdc) 复制到项目 `.cursor/rules/`，详见 [hooks/cursor/README.md](hooks/cursor/README.md)。
 
-然后在 Codex 中调用：
+### 2. 运行零依赖双轨检测与差分防回潮引擎
 
-~~~text
-$anti-defensive-writing
+仅依赖 Python 3.9 及以上标准库，零第三方安装：
 
-请面向学术读者修改下面这段文字，用我提供的材料展开核心解释，
-保留引文、研究发现和影响理解的必要条件。
-交付改后正文，并简短说明实质性修改。
+```bash
+# 单文件双轨检查，自动识别中文、英文或双语混排
+python3 scripts/adw_lint.py draft.md --lang auto --genre academic_empirical
 
-【粘贴正文和相关依据】
-~~~
+# 改前改后语义保真与防回潮差分检查
+python3 scripts/adw_lint.py --diff before.md after.md --lang auto --genre academic_empirical
 
-Codex 官方文档列出的用户级目录为 `~/.agents/skills`，项目级目录为 `.agents/skills`。安装后检查 Skill 选择器；若尚未刷新，重启客户端。[查看 Codex 官方安装路径说明](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)。
+# 挂载个人私有叠加层执行更严家风规则
+python3 scripts/adw_lint.py draft.md --genre grants_policy --overlay my_overlay.json --json
+```
 
-### Claude Code 与其他客户端
+### 3. 复跑四象限防误杀基准与开源洁净度自检
 
-Claude Code：将完整的 `skill/anti-defensive-writing` 文件夹复制到 `~/.claude/skills/` 或项目的 `.claude/skills/`，使用 `/anti-defensive-writing` 调用。[查看 Claude Code 官方说明](https://code.claude.com/docs/en/skills#choose-where-skills-load)。
+当前仓库自带的中英双语合成四象限基准实测结果：**59 / 59 项单元与对抗回归测试全部通过**，四份健康原稿反例包含英文实证、中文实证、英文叙事与中文叙事均实现 **A 轨零误杀、B 轨零误报**。
 
-其他客户端使用其文档规定的 Skill 目录。若支持读取文件但不自动发现 Skill，可以明确要求助手读取 `SKILL.md` 和其中链接的表达方法。复制时保留整个 `references` 目录。
+```bash
+# 运行覆盖真病灶、过矫坏改、扩写回潮与原样保留反例的全套单元测试
+python3 -m unittest discover -s tests -v
 
-这些接入方式依据文件格式和官方路径说明。[验证记录](docs/validation.md)区分了发布包检查、客户端实际运行和模型效果评价。
+# 运行隐私零泄漏、链接存活、许可纯净度与核心 Token 预算自检
+python3 scripts/audit_release_hygiene.py .
+```
 
-<a id="examples"></a>
+---
 
-## 改写对照
+## 仓库目录结构
 
-以下是**附有已知条件的教学示例**，用于展示编辑判断；不是真实研究数据，也不是模型效果对照实验。
-
-### 1. 把已有关系讲出来
-
-**已知条件：**共享词表统一两组团队的术语定义，减少澄清往返。
-
-**原稿**
-
-> 这一小改动或许有所帮助，但不能解决全部协作问题。
-
-**改写**
-
-> 共享词表使两组团队按相同定义理解术语，减少了反复澄清含义的往返沟通。
-
-改后写明了具体变化及其作用。没有交付速度的材料，就不添加“显著提升交付效率”。
-
-### 2. 让表达与证据强度一致
-
-**已知条件：**观察性分析发现正相关，尚无因果识别。
-
-**原稿**
-
-> 这或许可能在一定程度上提示，X可能与Y正相关。
-
-**改写**
-
-> 在该观察性分析中，X与Y呈正相关。
-
-观察性口径仍在，相关关系保持为相关关系。若估计方向或结果本身不确定，仍须表达这种不确定性。
-
-### 3. 必要的限制可以保留
-
-> 样本覆盖三座试点城市，不能据此估计全国普及率。
-
-如果读者可能将结果理解为全国估计，就应保留。摘要独立传播时，即使方法部分已经交代样本，摘要仍可能需要这个条件。
-
-### 4. 人物的犹疑可以有力量
-
-> “我没说要你留下。”他没有关门廊的灯。
-
-在虚构场景中，话语与动作的反差可以承载情绪。改成人物“内心矛盾”的解释，会损失这段文字的体验。
-
-更多案例见[双语教学示例](skill/anti-defensive-writing/references/examples.md)：区分计划与成果、呈现不利结果、保留概念辨析与责任性歉意、判断研究范围、遵守只读请求。
-
-<a id="method"></a>
-
-## 具体怎么判断
-
-### 先发展值得写的内容
-
-明确这段文字要解释、实现或呈现什么，再用材料完成它。构思时比较前人提供了什么基础、当前问题可以推进什么关系。
-
-### 按作用判断限定
-
-遇到一句限定，判断四件事：
-
-1. 它回应哪项具体主张或可能的误解？
-2. 当前阅读单元是否已经说明过？
-3. 删掉它，读者会失去什么？
-4. 它应该进入正文，还是留在修改说明里？
-
-真实的条件、反证、责任、概念区分和人物犹疑都有可能不可缺少。词表只能帮助定位，最终要读懂这句话在做什么。
-
-### 对准实际问题修改
-
-事实错误需要校正；重复可能需要删并；准确却平泛的段落可能需要展开；材料充足却没有重心的段落可能需要重组。已经有解释力和分量的文字应当保留。
-
-### 回到正文判断结果
-
-先放下修改说明，只读改后正文，再对照原文，检查解释、证据、必要条件、理论、声音、节奏与场面。定义和主张改变后，检查相应上下文是否一致。
-
-这些判断融入当前任务，不要求拆成固定调用轮次或审批阶段。完整方法见 [Skill 入口](skill/anti-defensive-writing/SKILL.md)与[共用表达方法](skill/anti-defensive-writing/references/writing-expression.md)。
-
-<a id="scenarios"></a>
-
-## 适用场景
-
-| 写作任务 | 重点 |
-|---|---|
-| 研究构思、文献讨论 | 比较问题和贡献，再判断是否需要收窄。 |
-| 理论论文、专著与教材 | 展开解释，保留引文、理论层次和有依据的判断。 |
-| 实证论文 | 解释经过核验的发现，保持与研究设计相符的推断力度。 |
-| 基金申报、政策报告 | 连接问题、主体、关系以及拟开展的研究或行动。 |
-| 技术说明、商业沟通 | 讲清变化、工作方式和读者需要采取的行动。 |
-| PPT、课程和讲稿 | 在屏幕与讲述中合理分配解释，帮助读者理解工作。 |
-| 小说与随笔 | 保留欲望、选择、体验、声音和节奏。 |
-| 日常消息 | 直接完成沟通，保留必要礼貌与责任。 |
-
-输出语言服从当前请求。公开版运行指令采用英文，README与教学示例提供中英文内容。
-
-<a id="usage"></a>
-
-## 直接可用的调用示例
-
-### 发展研究想法
-
-~~~text
-请使用 anti-defensive-writing，帮助发展下面这个研究想法。
-结合提供的文献，比较研究问题和解释，
-找出值得推进的贡献，并说明需要哪些证据。
-
-研究想法：
-已有文献：
-现实约束：
-~~~
-
-### 修改已有正文
-
-~~~text
-请使用 anti-defensive-writing 修改这一节。
-用已有材料展开值得解释的关系，
-保留引文、必要条件和作者语气。
-如有具体证据缺口，放在简短修改说明中指出。
-~~~
-
-### 只读审查
-
-~~~text
-请使用 anti-defensive-writing 做只读审查。
-定位重复设限、无依据收窄，以及此前修改可能损失内容的位置，
-说明每项问题的依据和影响。
-不要改写正文，也不要修改文件。
-~~~
-
-### 精修文学场景
-
-~~~text
-请在修改这一场景时使用 anti-defensive-writing。
-保留人物声音和有意义的犹疑，
-通过已有动作、感知与选择展开体验，
-保持既定事件和叙述视角。
-~~~
-
-提供读者、文体、材料和必须保护的段落，有助于助手作出具体判断。材料尚缺时，实际取证仍由已授权的研究任务完成。
-
-<a id="integration"></a>
-
-## 接入日常写作流程
-
-安装后，客户端可以发现这个 Skill。若希望在日常写作中持续使用，可以自行将下面一段加入 `AGENTS.md` 或 `CLAUDE.md` 等客户端指令文件：
-
-~~~markdown
-自然语言起草与实质审读时，每个任务首次读取 anti-defensive-writing，
-将检查融入现有流程。充分展开材料支持的解释，
-保留证据、必要条件和作者声音。
-遵守只读、纯格式、直接引语和锁定文本的范围。
-~~~
-
-这是一项可选配置。仓库不会自动修改指令或安装钩子，具体发现与调用由客户端决定。同一任务复用已读方法，短消息随文检查即可。
-
-<a id="installation"></a>
-
-## 安装、更新与移除
-
-### 项目级安装
-
-Codex：把 `skill/anti-defensive-writing` 复制到项目的 `.agents/skills/`。
-
-Claude Code：复制到项目的 `.claude/skills/`。
-
-保留 `references/` 和随附 `LICENSE`。目标目录已有同名 Skill 时，先检查原有内容。
-
-### Windows
-
-在 GitHub 点击 **Code → Download ZIP**，解压后将 Skill 文件夹复制到用户目录中的对应位置，例如 `%USERPROFILE%\.agents\skills\`。安装后的文件夹应同时包含 `SKILL.md`、`LICENSE` 和 `references`。
-
-### 更新
-
-在仓库副本中运行 `git pull --ff-only`，检查变化，并在替换安装目录前备份个人修改。复制安装的 Skill 不会随仓库拉取自动更新；合并时保留作者自己的定制规则。
-
-### 移除
-
-移除安装的 `anti-defensive-writing` 文件夹，以及自行加入的默认接入指令。若做过个性化修改，先留一份副本。本项目没有需要卸载的后台进程或依赖包。
-
-### 已安装上游同名版本时
-
-本适配版沿用上游 Skill 名称。如果已经安装 Kiterlin 版本，需要明确选择客户端加载哪一份，并处理已有安装；不能假定客户端会合并两份同名规则。
-
-<a id="files"></a>
-
-## 文件结构与验证
-
-~~~text
+```text
 anti-defensive-writing/
-├── README.md                         English guide
-├── README.zh-CN.md                   中文说明
-├── LICENSE                          保留上游 MIT 声明
-├── CONTRIBUTING.md                  双语贡献说明
+├── LICENSE                                  # MIT 开源许可
+├── README.md                                # 英文主文档
+├── README.zh-CN.md                          # 简体中文完整镜像文档
+├── ACKNOWLEDGMENTS.md                       # 上游开源项目致谢、一手文献索引与 Clean-Room 洁净声明
+├── SKILL.md                                 # 精干操作内核，控制在 900 tokens 以内
 ├── assets/
-│   ├── hero.png                     README 封面
-│   ├── principles.png               思想／证据／声音主题图
-│   └── prompts.md                   图片提示词与生成说明
-├── docs/
-│   ├── provenance.md                发布包与文档参照
-│   └── validation.md                验证范围和评价方法
-└── skill/anti-defensive-writing/
-    ├── SKILL.md                     可移植入口
-    ├── LICENSE                      随安装目录保留许可
-    └── references/
-        ├── writing-expression.md    共用表达方法
-        ├── examples.md              双语教学案例
-        └── upstream.md              来源与适配记录
-~~~
+│   ├── negative_disavowal_rosette_en.png    # 六瓣否定免责簇诊断图英文矢量渲染版
+│   └── negative_disavowal_rosette_zh.png    # 六瓣否定免责簇诊断图中文矢量渲染版
+├── examples/
+│   ├── README.md                            # 7 家旗舰模型 × 12 类场景实测总览索引英文版
+│   ├── README.zh-CN.md                      # 7 家旗舰模型 × 12 类场景实测总览索引中文版
+│   ├── 01_academic_papers.md                # 场景 01 至 04：CS/AI、社科实证与人文理论论文
+│   ├── 02_grants_tech_and_workplace.md      # 场景 05 至 08 与 11：基金、RFC、父母指南与高管备忘录
+│   └── 03_wechat_substack_and_fiction.md    # 场景 09、10 与 12：公众号、X 专栏与奇幻仙侠小说
+├── references/
+│   ├── 00_linguistic_and_llm_foundations.md # 六大语言学与大模型对齐支柱及理论失效边界
+│   ├── 01_academic_empirical.md             # 学术实证双语专库
+│   ├── 02_academic_theory_humanities.md     # 理论与人文社科双语专库
+│   ├── 03_grants_policy_proposals.md        # 课题申报与政策报告双语专库
+│   ├── 04_tech_docs_and_lay_guides.md       # 技术文档与通俗指南双语专库
+│   ├── 05_essays_and_public_media.md        # 观点评论与媒体传播双语专库
+│   └── 06_narrative_and_fiction.md          # 虚构叙事与创意写作双语专库
+├── scripts/
+│   ├── adw_lint.py                          # 零依赖双轨检测与 --diff 语义保真防回潮脚本
+│   └── audit_release_hygiene.py             # 开源发布隐私、路径、链接与许可合规自检脚本
+├── hooks/
+│   ├── common_hook_core.py                  # 四宿主共用无明文落盘 SHA-256 钩子内核
+│   ├── preference_ledger.template.json      # 个人偏好账本与私有叠加层标准空模板
+│   ├── claude-code/                         # Claude Code 适配器
+│   ├── codex/                               # Codex CLI 适配器
+│   ├── antigravity/                         # Antigravity 适配器
+│   └── cursor/                              # Cursor 规则模板
+└── tests/
+    ├── fixtures/                            # 中英双语六文体四象限合成评测语料
+    └── test_adw_lint.py                     # 自动化回归与防误杀单元测试套件
+```
 
-安装目录自包含。README配图用于展示，不是运行依赖。
+---
 
-发布检查覆盖元数据、相对链接、必要文件、图片可读性，以及本机与私人材料误入发布包的风险。本次发布不提供写作质量的比较基准分数。[验证说明](docs/validation.md)介绍了如何根据实际输出进一步评价效果。
+## 致谢与 Clean-Room 许可声明
 
-<a id="faq"></a>
+本项目的成型得益于 GitHub 与 X 上多位开源作者与一线实践者的公开分享，以及语言学与大模型对齐领域的扎实研究。在此诚恳致谢：
 
-## 常见问题
+- **[Kiterlin/anti-defensive-writing](https://github.com/Kiterlin/anti-defensive-writing)** 与 **[Simon-Chng/anti-defensive-writing](https://github.com/Simon-Chng/anti-defensive-writing)**，率先在 Agent Skill 生态中系统化提出反防御写作范式与学术边界区分；
+- **[blader/humanizer](https://github.com/blader/humanizer)**、**[hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop)** 以及 **[Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing)**，推动了社区对大模型表层写作套话的广泛认知；
+- **[larashero3-dotcom/lieflat-less-ai-tone](https://github.com/larashero3-dotcom/lieflat-less-ai-tone)**，以中文语料实证提醒业界警惕未经核验的“AI 味”伪特征与测量陷阱；
+- **Lauren Tan (`@poteto`)** 与 **[cursor/plugins/pstack](https://github.com/cursor/plugins/blob/main/pstack/skills/reframe/SKILL.md)**，为本仓库提供了三阶认知编译框架与信任反金字塔工程思路。
 
-**会不会把话说得过满？**<br>
-方法要求表达与证据一致，区分相关与因果、计划与成果、候选解释与核验发现。无依据的确定判断属于需要修正的问题。
+完整的一手学术文献列表及 **100% Clean-Room 原创 MIT 声明** 见 [ACKNOWLEDGMENTS.md](ACKNOWLEDGMENTS.md)。本仓库全部条文、脚本与双语测试样例均由作者独立原创编写，未复制任何非商业许可仓库的原文、脚本或语料数字。
 
-**是不是要删掉所有限定？**<br>
-影响解释和行动的条件应保留。是否重复、是否必要，要看段落作用，以及摘要或图注是否会被独立阅读。
+---
 
-**会不会把文章越改越短？**<br>
-篇幅服从任务。解释太薄时需要展开，重复较多时需要删并；长论证、历史铺陈和场面都可能有价值。
+## 作者与开源协议
 
-**可以和其他写作或研究 Skill 一起用吗？**<br>
-可以。它在原有流程中提供表达判断；研究设计、来源核验、文档排版和交付仍由对应任务负责。
-
-**为什么没有质量评分或“提升百分比”？**<br>
-分数本身无法证明论证更有解释力，也无法证明作者声音保住了。本版本提供可检查的判断方法和示例，效果主张需要实际评价记录支持。
-
-<a id="provenance"></a>
-
-## 项目来源
-
-[Kiterlin/anti-defensive-writing](https://github.com/Kiterlin/anti-defensive-writing) 提供上游基础。本适配版进一步贯通构思、起草、审稿裁决、跨文体表达和修改中的价值保护。公开包采用新编教学案例，并移除对维护者私人工作区的依赖。
-
-[来源记录](skill/anti-defensive-writing/references/upstream.md)说明了适配范围和已有基线的文件指纹。README 的组织参考了 [Superpowers](https://github.com/obra/superpowers) 的上手路径、[Anthropic Skills](https://github.com/anthropics/skills) 的自包含目录说明，以及 [Best-README-Template](https://github.com/othneildrew/Best-README-Template) 的导航结构。[文档与图片记录](docs/provenance.md)区分了这些展示参照与 Skill 方法来源。
-
-<a id="contributing"></a>
-
-## 贡献与许可
-
-欢迎通过 [Issues](https://github.com/git-zyyang/anti-defensive-writing/issues) 或 Pull Request 提交具体问题、修改造成的损失案例，或更清楚的解释方法。见[双语贡献指南](CONTRIBUTING.md)。
-
-采用 [MIT 许可](LICENSE)，保留 Kiterlin 的版权声明。本适配版本由 [git-zyyang](https://github.com/git-zyyang) 维护。
+由 **木易Muyiz** 创作与维护，基于 [MIT License](LICENSE) 开源发布。
