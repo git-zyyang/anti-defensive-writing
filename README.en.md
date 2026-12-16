@@ -24,7 +24,7 @@ Existing prompt-only skills on GitHub and X already pointed out these surface sy
 
 **`anti-defensive-writing`** rebuilds the skill from first principles using **six pillars of primary linguistics and LLM alignment scholarship**, **three-stage Reframe compilation**, and a **zero-dependency dual-track Python verification harness**.
 
-![Six-Petal Negative Disavowal Diagnostic Rosette](assets/negative_disavowal_rosette_en.png)
+![Two-Layer Disavowal Signal Decision Matrix](assets/disavowal_decision_matrix_en.png)
 
 ---
 
@@ -150,8 +150,8 @@ anti-defensive-writing/
 ├── ACKNOWLEDGMENTS.md                       # Upstream open-source credits, primary citations & Clean-Room statement
 ├── SKILL.md                                 # Lean operational core (< 900 tokens)
 ├── assets/
-│   ├── negative_disavowal_rosette_en.png    # Six-petal negative disavowal diagnostic rosette (EN)
-│   └── negative_disavowal_rosette_zh.png    # Six-petal negative disavowal diagnostic rosette (ZH)
+│   ├── disavowal_decision_matrix_en.png     # Two-layer disavowal signal decision matrix (EN)
+│   └── disavowal_decision_matrix_zh.png     # Two-layer disavowal signal decision matrix (ZH)
 ├── examples/
 │   ├── README.md                            # 7-model x 12-scenario controlled A/B benchmark index (EN)
 │   ├── README.zh-CN.md                      # 7-model x 12-scenario controlled A/B benchmark index (ZH)

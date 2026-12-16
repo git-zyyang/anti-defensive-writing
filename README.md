@@ -24,7 +24,7 @@ GitHub 与 X 上已有不少高赞社区项目和帖子点出了这些表层毛�
 
 **`anti-defensive-writing`** 基于真实跨文体高强度写作迭代，结合**六大一手语言学与大模型对齐理论支柱**、**三阶 Reframe 重构方法**以及**零外部依赖的 Python 双轨确定性验证引擎**从零重建，在保持宽松 MIT 协议的同时打通可复现工程闭环。
 
-![六瓣否定免责簇诊断图](assets/negative_disavowal_rosette_zh.png)
+![双层否定免责信号决策图](assets/disavowal_decision_matrix_zh.png)
 
 ---
 
@@ -150,8 +150,8 @@ anti-defensive-writing/
 ├── ACKNOWLEDGMENTS.md                       # 上游开源项目致谢、一手文献索引与 Clean-Room 洁净声明
 ├── SKILL.md                                 # 精干操作内核，控制在 900 tokens 以内
 ├── assets/
-│   ├── negative_disavowal_rosette_en.png    # 六瓣否定免责簇诊断图英文矢量渲染版
-│   └── negative_disavowal_rosette_zh.png    # 六瓣否定免责簇诊断图中文矢量渲染版
+│   ├── disavowal_decision_matrix_en.png     # 双层否定免责信号决策图英文版
+│   └── disavowal_decision_matrix_zh.png     # 双层否定免责信号决策图中文版
 ├── examples/
 │   ├── README.md                            # 7 家旗舰模型 × 12 类场景实测总览索引英文版
 │   ├── README.zh-CN.md                      # 7 家旗舰模型 × 12 类场景实测总览索引中文版
